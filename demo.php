@@ -107,9 +107,7 @@ if ($dbType !== 'sqlite' && (!$dbName || !$username || !$password)) {
     die("Error: Missing required database configuration in .env file\n");
 }
 
-$logFilePath = '/var/log/plexdns/plexdns.log';
-$log = setupPlexLogger($logFilePath, 'PlexDNS');
-$log->info('job started.');
+fwrite(STDOUT, "job started.\n");
 
 try {
     if ($dbType === 'mysql') {
@@ -234,12 +232,12 @@ try {
     echo "Uninstalling database structure...\n";
     $service->uninstall();
     
-    $log->info('job finished successfully.');
+    fwrite(STDOUT, "job finished successfully.\n");
 
 } catch (Exception $e) {
-    $log->error('Error: ' . $e->getMessage());
+    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
 } catch (PDOException $e) {
-    $log->error('Database error: ' . $e->getMessage());
+    fwrite(STDERR, 'Database error: ' . $e->getMessage() . "\n");
 } catch (Throwable $e) {
-    $log->error('Error: ' . $e->getMessage());
+    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
 }
